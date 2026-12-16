@@ -1,1 +1,6 @@
 #include "phenom.dtsi"
+
+// Enabled only when the left-trackball snippet is selected
+&peripheral_trackball {
+    status = "disabled";
+};
