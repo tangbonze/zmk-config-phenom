@@ -37,7 +37,7 @@ ZMK + [DYA Studio](https://github.com/cormoran/dya-studio) firmware configuratio
 | `phenom_left_encoder` | Left (Peripheral) | Left EC11 | Peripheral + Left rotary encoder |
 | `phenom_left_reset` | Left (Peripheral) | — | Resets Peripheral NVS settings on boot |
 
-## Default Keymap & Studio Unlock
+## Default Keymap & Studio
 
 - **Layers**: `0: Base`, `1: Windows`, `2: Mac`, `3: iOS`, `4: Linux`, `5: Lower`, `6: Raise`, `7: Mouse` (auto-mouse), `8: Scroll`, `9: Config`
-- Hold **Lower** + **Raise** simultaneously to enter **Config** (Layer 9), then press **left-pinky bottom (`&studio_unlock`)** to unlock ZMK Studio / DYA Studio editing.
+- **ZMK / DYA Studio** is unlocked by default (`CONFIG_ZMK_STUDIO_LOCKING=n`), so no manual unlock key press is needed when connecting via USB or BLE. Hold **Lower** + **Raise** simultaneously to enter **Config** (Layer 9) for bootloader, reset, BT profile switching, OS default layer switching, and test slots.
