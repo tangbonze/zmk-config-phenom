@@ -53,7 +53,6 @@
     behaviors {
         rsr_vol: rsr_vol {
             compatible = "zmk,behavior-runtime-sensor-rotate";
-            display-name = "Volume Rotate";
             #sensor-binding-cells = <0>;
             tap-ms = <5>;
             cw-binding = <&kp C_VOL_UP>;
@@ -62,7 +61,6 @@
 
         rsr_lr: rsr_lr {
             compatible = "zmk,behavior-runtime-sensor-rotate";
-            display-name = "Left/Right Rotate";
             #sensor-binding-cells = <0>;
             tap-ms = <5>;
             cw-binding = <&kp RIGHT>;
@@ -71,7 +69,6 @@
 
         rsr_mscv: rsr_mscv {
             compatible = "zmk,behavior-runtime-sensor-rotate";
-            display-name = "Scroll Rotate";
             #sensor-binding-cells = <0>;
             tap-ms = <20>;
             cw-binding = <&msc SCRL_DOWN>;
