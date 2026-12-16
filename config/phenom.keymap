@@ -1,0 +1,208 @@
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/outputs.h>
+#include <dt-bindings/zmk/pointing.h>
+#include <dt-bindings/zmk_behavior_default_layer/default_layer.h>
+#include <behaviors/runtime-input-processor.dtsi>
+#include <behaviors/runtime-sensor-rotate.dtsi>
+#include <behaviors/runtime_macro.dtsi>
+#include <behaviors/runtime_tapdance.dtsi>
+
+#define ZMK_POINTING_DEFAULT_SCRL_VAL 100
+
+// Layer indices
+#define DEFAULT_L  0
+#define WINDOWS_L  1
+#define MAC_L      2
+#define IOS_L      3
+#define LINUX_L    4
+#define LOWER_L    5
+#define RAISE_L    6
+#define MOUSE_L    7
+#define SCROLL_L   8
+#define CONFIG_L   9
+
+&mouse_runtime_input_processor {
+    temp-layer-enabled;
+    temp-layer = <MOUSE_L>;
+};
+
+&mouse_runtime_input_processor_l {
+    temp-layer-enabled;
+    temp-layer = <MOUSE_L>;
+};
+
+&scroll_runtime_input_processor {
+    active-layers = <BIT(SCROLL_L)>;
+};
+
+&scroll_runtime_input_processor_l {
+    active-layers = <BIT(SCROLL_L)>;
+};
+
+/ {
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+        tri_layer {
+            if-layers = <LOWER_L RAISE_L>;
+            then-layer = <CONFIG_L>;
+        };
+    };
+
+    behaviors {
+        rsr_vol: rsr_vol {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            display-name = "Volume Rotate";
+            #sensor-binding-cells = <0>;
+            tap-ms = <5>;
+            cw-binding = <&kp C_VOL_UP>;
+            ccw-binding = <&kp C_VOL_DN>;
+        };
+
+        rsr_lr: rsr_lr {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            display-name = "Left/Right Rotate";
+            #sensor-binding-cells = <0>;
+            tap-ms = <5>;
+            cw-binding = <&kp RIGHT>;
+            ccw-binding = <&kp LEFT>;
+        };
+
+        rsr_mscv: rsr_mscv {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            display-name = "Scroll Rotate";
+            #sensor-binding-cells = <0>;
+            tap-ms = <20>;
+            cw-binding = <&msc SCRL_DOWN>;
+            ccw-binding = <&msc SCRL_UP>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            display-name = "Base";
+            bindings = <
+                &kp GRAVE  &kp N1    &kp N2     &kp N3     &kp N4       &kp N5         &kp N6   &kp N7       &kp N8     &kp N9    &kp N0    &kp BSPC
+                &kp ESC    &kp Q     &kp W      &kp E      &kp R        &kp T          &kp Y    &kp U        &kp I      &kp O     &kp P     &kp BSLH
+                &kp TAB    &kp A     &kp S      &kp D      &kp F        &kp G          &kp H    &kp J        &kp K      &kp L     &kp SEMI  &kp SQT
+                &kp LSHFT  &kp Z     &kp X      &kp C      &kp V        &kp B          &kp N    &kp M        &kp COMMA  &kp DOT   &kp FSLH  &kp RSHFT
+                           &kp DEL   &kp LGUI   &kp LCTRL  &mo LOWER_L  &kp SPACE      &kp RET  &mo RAISE_L  &kp LALT   &kp LBKT  &kp RBKT
+                                                                        &kp C_MUTE     &mo SCROLL_L
+            >;
+            sensor-bindings = <&rsr_vol &rsr_vol>;
+        };
+
+        windows_default_layer {
+            display-name = "Windows";
+            bindings = <
+                &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
+                        &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
+                                                        &trans    &trans
+            >;
+        };
+
+        mac_default_layer {
+            display-name = "Mac";
+            bindings = <
+                &trans  &trans    &trans     &trans    &trans  &trans    &trans  &trans  &trans    &trans  &trans  &trans
+                &trans  &trans    &trans     &trans    &trans  &trans    &trans  &trans  &trans    &trans  &trans  &trans
+                &trans  &trans    &trans     &trans    &trans  &trans    &trans  &trans  &trans    &trans  &trans  &trans
+                &trans  &trans    &trans     &trans    &trans  &trans    &trans  &trans  &trans    &trans  &trans  &trans
+                        &trans    &kp LALT   &kp LCMD  &trans  &trans    &trans  &trans  &kp RCMD  &trans  &trans
+                                                               &trans    &trans
+            >;
+        };
+
+        ios_default_layer {
+            display-name = "iOS";
+            bindings = <
+                &trans  &trans    &trans     &trans    &trans  &trans    &trans  &trans  &trans    &trans  &trans  &trans
+                &trans  &trans    &trans     &trans    &trans  &trans    &trans  &trans  &trans    &trans  &trans  &trans
+                &trans  &trans    &trans     &trans    &trans  &trans    &trans  &trans  &trans    &trans  &trans  &trans
+                &trans  &trans    &trans     &trans    &trans  &trans    &trans  &trans  &trans    &trans  &trans  &trans
+                        &trans    &kp LALT   &kp LCMD  &trans  &trans    &trans  &trans  &kp RCMD  &trans  &trans
+                                                               &trans    &trans
+            >;
+        };
+
+        linux_default_layer {
+            display-name = "Linux";
+            bindings = <
+                &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
+                        &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
+                                                        &trans    &trans
+            >;
+        };
+
+        lower_layer {
+            display-name = "Lower";
+            bindings = <
+                &kp F1        &kp F2        &kp F3     &kp F4     &kp F5     &kp F6      &kp F7     &kp F8  &kp F9  &kp F10  &kp F11  &kp F12
+                &kp C_PREV    &kp C_NEXT    &kp HOME   &kp UP     &kp END    &kp INS     &trans     &kp N7  &kp N8  &kp N9   &trans   &kp CAPS
+                &kp C_MUTE    &kp C_PP      &kp LEFT   &kp DOWN   &kp RIGHT  &kp RET     &trans     &kp N4  &kp N5  &kp N6   &trans   &caps_word
+                &kp C_VOL_DN  &kp C_VOL_UP  &trans     &trans     &trans     &kp DEL     &kp PSCRN  &kp N1  &kp N2  &kp N3   &trans   &trans
+                              &kp PG_UP     &kp PG_DN  &trans     &trans     &trans      &trans     &trans  &trans  &kp N0   &trans
+                                                                             &trans      &trans
+            >;
+        };
+
+        raise_layer {
+            display-name = "Raise";
+            bindings = <
+                &trans  &trans     &kp AT     &kp DLLR   &kp HASH   &trans     &trans     &trans     &kp CARET  &trans     &trans     &trans
+                &trans  &trans     &kp LT     &kp EQUAL  &kp GT     &kp GRAVE  &trans     &kp LBKT   &kp UNDER  &kp RBKT   &trans     &trans
+                &trans  &kp BSLH   &kp LPAR   &kp MINUS  &kp RPAR   &kp PLUS   &kp PRCNT  &kp LBRC   &kp SEMI   &kp RBRC   &kp EXCL   &trans
+                &trans  &trans     &kp ASTRK  &kp COLON  &kp FSLH   &trans     &trans     &kp PIPE   &kp TILDE  &kp AMPS   &trans     &trans
+                        &trans     &trans     &trans     &trans     &trans     &trans     &trans     &trans     &trans     &trans
+                                                                    &trans     &trans
+            >;
+            sensor-bindings = <&rsr_lr &rsr_lr>;
+        };
+
+        mouse_layer {
+            display-name = "Mouse";
+            bindings = <
+                &trans  &trans      &trans     &trans     &trans     &trans       &trans     &trans     &trans     &trans     &trans      &trans
+                &trans  &trans      &trans     &trans     &trans     &trans       &trans     &trans     &trans     &trans     &trans      &trans
+                &trans  &mo SCROLL_L &mkp MCLK &mkp RCLK  &mkp LCLK  &rip_amka    &rip_amka  &mkp LCLK  &mkp RCLK  &mkp MCLK  &mo SCROLL_L &trans
+                &trans  &rip_hdpi   &rip_ldpi  &mkp MB4   &mkp MB5   &trans       &trans     &mkp MB4   &mkp MB5   &rip_ldpi  &rip_hdpi   &trans
+                        &trans      &trans     &trans     &trans     &trans       &trans     &trans     &trans     &trans     &trans
+                                                                     &trans       &trans
+            >;
+        };
+
+        scroll_layer {
+            display-name = "Scroll";
+            bindings = <
+                &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
+                        &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
+                                                        &trans    &trans
+            >;
+            sensor-bindings = <&rsr_mscv &rsr_mscv>;
+        };
+
+        config_layer {
+            display-name = "Config";
+            bindings = <
+                &bootloader     &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_CLR     &none       &none     &none   &none   &none  &bootloader
+                &sys_reset      &out OUT_TOG  &df DF_INC    &rmacro 0     &rmacro 1     &none          &none       &rtd 0    &rtd 1  &none   &none  &sys_reset
+                &studio_unlock  &none         &none         &none         &none         &none          &none       &none     &none   &none   &none  &none
+                &none           &none         &none         &none         &none         &none          &none       &none     &none   &none   &none  &none
+                                &trans        &trans        &trans        &trans        &trans         &trans      &trans    &trans  &trans  &trans
+                                                                                        &trans         &trans
+            >;
+        };
+    };
+};

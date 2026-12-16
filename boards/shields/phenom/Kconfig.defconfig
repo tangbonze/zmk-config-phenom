@@ -1,0 +1,16 @@
+if SHIELD_PHENOM_RIGHT
+
+config ZMK_KEYBOARD_NAME
+    default "Phenom"
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+
+endif
+
+if SHIELD_PHENOM_LEFT || SHIELD_PHENOM_RIGHT
+
+config ZMK_SPLIT
+    default y
+
+endif

@@ -1,0 +1,77 @@
+#include <physical_layouts.dtsi>
+
+/ {
+    default_layout: default_layout {
+        compatible = "zmk,physical-layout";
+        display-name = "Phenom";
+        kscan = <&kscan0>;
+        transform = <&default_transform>;
+        keys =
+            // Row 0 (number row: L 0..5, R 6..11)
+            <&key_physical_attrs 100 100    0  100     0    0   60>,
+            <&key_physical_attrs 100 100  100  100     0    0   60>,
+            <&key_physical_attrs 100 100  200   55     0    0   60>,
+            <&key_physical_attrs 100 100  300   45     0    0   60>,
+            <&key_physical_attrs 100 100  400   55     0    0   60>,
+            <&key_physical_attrs 100 100  500   55     0    0   60>,
+            <&key_physical_attrs 100 100 1150   55     0 1150   55>,
+            <&key_physical_attrs 100 100 1250   55     0 1150   55>,
+            <&key_physical_attrs 100 100 1350   45     0 1150   55>,
+            <&key_physical_attrs 100 100 1450   55     0 1150   55>,
+            <&key_physical_attrs 100 100 1550  100     0 1150   55>,
+            <&key_physical_attrs 100 100 1650  100     0 1150   55>,
+            // Row 1 (top alpha: L 12..17, R 18..23)
+            <&key_physical_attrs 100 100    0  200     0    0   60>,
+            <&key_physical_attrs 100 100  100  200     0    0   60>,
+            <&key_physical_attrs 100 100  200  155     0    0   60>,
+            <&key_physical_attrs 100 100  300  145     0    0   60>,
+            <&key_physical_attrs 100 100  400  155     0    0   60>,
+            <&key_physical_attrs 100 100  500  155     0    0   60>,
+            <&key_physical_attrs 100 100 1150  155     0 1150   55>,
+            <&key_physical_attrs 100 100 1250  155     0 1150   55>,
+            <&key_physical_attrs 100 100 1350  145     0 1150   55>,
+            <&key_physical_attrs 100 100 1450  155     0 1150   55>,
+            <&key_physical_attrs 100 100 1550  200     0 1150   55>,
+            <&key_physical_attrs 100 100 1650  200     0 1150   55>,
+            // Row 2 (home alpha: L 24..29, R 30..35)
+            <&key_physical_attrs 100 100    0  300     0    0   60>,
+            <&key_physical_attrs 100 100  100  300     0    0   60>,
+            <&key_physical_attrs 100 100  200  255     0    0   60>,
+            <&key_physical_attrs 100 100  300  245     0    0   60>,
+            <&key_physical_attrs 100 100  400  255     0    0   60>,
+            <&key_physical_attrs 100 100  500  255     0    0   60>,
+            <&key_physical_attrs 100 100 1150  255     0 1150   55>,
+            <&key_physical_attrs 100 100 1250  255     0 1150   55>,
+            <&key_physical_attrs 100 100 1350  245     0 1150   55>,
+            <&key_physical_attrs 100 100 1450  255     0 1150   55>,
+            <&key_physical_attrs 100 100 1550  300     0 1150   55>,
+            <&key_physical_attrs 100 100 1650  300     0 1150   55>,
+            // Row 3 (bottom alpha: L 36..41, R 42..47)
+            <&key_physical_attrs 100 100    0  400     0    0   60>,
+            <&key_physical_attrs 100 100  100  400     0    0   60>,
+            <&key_physical_attrs 100 100  200  355     0    0   60>,
+            <&key_physical_attrs 100 100  300  345     0    0   60>,
+            <&key_physical_attrs 100 100  400  355     0    0   60>,
+            <&key_physical_attrs 100 100  500  355     0    0   60>,
+            <&key_physical_attrs 100 100 1150  355     0 1150   55>,
+            <&key_physical_attrs 100 100 1250  355     0 1150   55>,
+            <&key_physical_attrs 100 100 1350  345     0 1150   55>,
+            <&key_physical_attrs 100 100 1450  355     0 1150   55>,
+            <&key_physical_attrs 100 100 1550  400     0 1150   55>,
+            <&key_physical_attrs 100 100 1650  400     0 1150   55>,
+            // Thumb row (L 48..52, R 53..57)
+            <&key_physical_attrs 100 100  200  455     0    0   60>,
+            <&key_physical_attrs 100 100  300  445     0    0   60>,
+            <&key_physical_attrs 100 100  420  475   800  470  525>,
+            <&key_physical_attrs 100 100  520  495  1600  570  545>,
+            <&key_physical_attrs 100 100  620  535  2400  670  585>,
+            <&key_physical_attrs 100 100 1030  535 -2400 1080  585>,
+            <&key_physical_attrs 100 100 1130  495 -1600 1180  545>,
+            <&key_physical_attrs 100 100 1230  475  -800 1280  525>,
+            <&key_physical_attrs 100 100 1350  445     0 1350  445>,
+            <&key_physical_attrs 100 100 1450  455     0 1350  445>,
+            // Modular encoder push switches (L 58, R 59)
+            <&key_physical_attrs 100 100  650  355     0  650  355>,
+            <&key_physical_attrs 100 100 1000  355     0 1000  355>;
+    };
+};

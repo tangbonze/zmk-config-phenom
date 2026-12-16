@@ -1,0 +1,6 @@
+#include "phenom.dtsi"
+
+// Right half is Central; left half is 8 columns wide.
+&default_transform {
+    col-offset = <8>;
+};

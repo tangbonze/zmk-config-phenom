@@ -1,0 +1,50 @@
+include:
+  # Right half (Central)
+  - artifact: phenom_right
+    board: nice_nano//zmk
+    shield: phenom_right
+    snippets:
+      - studio-rpc-usb-uart
+
+  - artifact: phenom_right_trackball
+    board: nice_nano//zmk
+    shield: phenom_right
+    snippets:
+      - studio-rpc-usb-uart
+      - right-trackball
+
+  - artifact: phenom_right_encoder
+    board: nice_nano//zmk
+    shield: phenom_right
+    snippets:
+      - studio-rpc-usb-uart
+      - right-encoder
+
+  - artifact: phenom_right_reset
+    board: nice_nano//zmk
+    shield: phenom_right
+    snippets:
+      - studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_SETTINGS_RESET_ON_START=y
+
+  # Left half (Peripheral)
+  - artifact: phenom_left
+    board: nice_nano//zmk
+    shield: phenom_left
+
+  - artifact: phenom_left_trackball
+    board: nice_nano//zmk
+    shield: phenom_left
+    snippets:
+      - left-trackball
+
+  - artifact: phenom_left_encoder
+    board: nice_nano//zmk
+    shield: phenom_left
+    snippets:
+      - left-encoder
+
+  - artifact: phenom_left_reset
+    board: nice_nano//zmk
+    shield: phenom_left
+    cmake-args: -DCONFIG_ZMK_SETTINGS_RESET_ON_START=y

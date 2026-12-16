@@ -1,0 +1,72 @@
+manifest:
+  version: 1.2
+  defaults:
+    remote: cormoran
+    revision: main
+  remotes:
+    - name: cormoran
+      url-base: https://github.com/cormoran
+    - name: zmkfirmware
+      url-base: https://github.com/zmkfirmware
+  projects:
+    - name: zmk-west-commands
+      import: true
+    - name: zmk
+      import:
+        file: app/west.yml
+      clone-depth: 1
+      revision: main+dya
+    - name: zephyr
+      revision: v4.1.0+zmk-fixes+nrf-half-duplex-uart
+      clone-depth: 1
+      import:
+        name-blocklist:
+          - ci-tools
+          - hal_altera
+          - hal_cypress
+          - hal_infineon
+          - hal_microchip
+          - hal_nxp
+          - hal_openisa
+          - hal_silabs
+          - hal_xtensa
+          - hal_st
+          - hal_ti
+          - loramac-node
+          - mcuboot
+          - mcumgr
+          - net-tools
+          - openthread
+          - edtt
+          - trusted-firmware-m
+
+    # Trackball (PMW3610) & runtime input processing
+    - name: zmk-driver-pmw3610-with-custom-studio-rpc
+    - name: zmk-module-runtime-input-processor
+    - name: zmk-feature-input-stream
+
+    # Connection & OS-aware layers
+    - name: zmk-module-ble-management
+    - name: zmk-feature-os-detection
+    - name: zmk-feature-default-layer
+      revision: codex/custom-rpc-rewrite
+      import: true
+
+    # Settings persistence, diagnostics, battery & fast keymap
+    - name: zmk-feature-custom-settings
+    - name: zmk-module-settings-rpc
+    - name: zmk-module-battery-history
+    - name: zmk-feature-module-physical-layout
+    - name: zmk-feature-device-info
+    - name: zmk-feature-kscan-diagnostics
+    - name: zmk-feature-watchdog
+    - name: zmk-feature-fast-keymap
+
+    # Runtime editable macros, combos, tap-dance & rotary encoders
+    - name: zmk-feature-runtime-macro
+    - name: zmk-feature-runtime-combo
+    - name: zmk-feature-runtime-tapdance
+    - name: zmk-behavior-runtime-sensor-rotate
+      revision: feat/custom-settings-storage
+  self:
+    path: config

@@ -1,0 +1,13 @@
+file_format: "1"
+id: phenom
+name: Phenom (holder-nrf)
+type: shield
+url: https://github.com/ergohaven/phenom
+requires: [pro_micro]
+exposes: [i2c_oled]
+features:
+  - keys
+  - studio
+siblings:
+  - phenom_left
+  - phenom_right
