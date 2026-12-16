@@ -65,9 +65,9 @@
             <&key_physical_attrs 100 100  420  475   800  470  525>,
             <&key_physical_attrs 100 100  520  495  1600  570  545>,
             <&key_physical_attrs 100 100  620  535  2400  670  585>,
-            <&key_physical_attrs 100 100 1030  535 -2400 1080  585>,
-            <&key_physical_attrs 100 100 1130  495 -1600 1180  545>,
-            <&key_physical_attrs 100 100 1230  475  -800 1280  525>,
+            <&key_physical_attrs 100 100 1030  535 (-2400) 1080  585>,
+            <&key_physical_attrs 100 100 1130  495 (-1600) 1180  545>,
+            <&key_physical_attrs 100 100 1230  475  (-800) 1280  525>,
             <&key_physical_attrs 100 100 1350  445     0 1350  445>,
             <&key_physical_attrs 100 100 1450  455     0 1350  445>,
             // Modular encoder push switches (L 58, R 59)
